@@ -28,3 +28,23 @@ jobs:
         run: mypy src
       - name: Test
         run: pytest
+
+  package:
+    # The test job uses an editable install, which cannot notice files missing from the wheel.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build and install the wheel
+        run: |
+          pip wheel --no-deps -w dist .
+          pip install dist/*.whl
+      - name: Run the README demo outside the repository
+        run: |
+          cd "$(mktemp -d)"
+          rageval init-dataset --output data/demo_dataset
+          rageval init-config --output configs/demo.yaml --dataset-dir data/demo_dataset
+          rageval validate --config configs/demo.yaml
+          rageval run --config configs/demo.yaml

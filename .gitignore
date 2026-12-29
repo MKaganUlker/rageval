@@ -29,7 +29,7 @@ htmlcov/
 
 # Generated outputs
 outputs/
-reports/
+/reports/
 runs/
 
 # Private data

@@ -12,6 +12,8 @@ This project follows a simple versioned changelog format.
 
 ### Fixed
 
+- A normal `pip install` left out `rageval.reports`, so the `rageval` command failed to start.
+
 ## [0.2.0] - 2026-07-08
 
 ### Added
