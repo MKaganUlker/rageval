@@ -11,9 +11,22 @@ It runs from a YAML file, offline and without API keys, and gives the same resul
 
 [![RAGEval dashboard showing a run on 100 SQuAD questions](docs/dashboard.png)](https://mkaganulker.github.io/rageval-dashboard/)
 
-*A real run in the companion [dashboard](https://github.com/MKaganUlker/rageval-dashboard)
-([live demo](https://mkaganulker.github.io/rageval-dashboard/)): on 100 SQuAD questions, the word-hashing baseline finds the
-right paragraph in its top 5 for 39. The other 61 are listed worst first.*
+*Two runs in the companion [dashboard](https://github.com/MKaganUlker/rageval-dashboard)
+([live demo](https://mkaganulker.github.io/rageval-dashboard/)).*
+
+## Benchmark
+
+100 SQuAD questions, 500 paragraphs, the same data for every model, on a free GitHub runner
+([workflow](.github/workflows/benchmark.yml), [configs](benchmarks)):
+
+| Embedding | Hit Rate@5 | MRR | Median search time |
+|---|---|---|---|
+| Word hashing (built in) | 0.39 | 0.27 | 0.2 ms |
+| all-MiniLM-L6-v2 | **0.94** | **0.87** | 13 ms |
+| bge-small-en-v1.5 | **0.94** | 0.85 | 25 ms |
+
+The larger model is slower and no better here, which is the kind of thing worth measuring before choosing. With
+100 questions, a difference of one or two is noise.
 
 ## Quick start
 
@@ -63,12 +76,13 @@ flowchart LR
 
 ## Limits
 
-- The built-in embedding only hashes words, so it has no idea of meaning. It is a baseline to compare against.
+- The default embedding only hashes words, so it has no idea of meaning. It is a baseline; for real use set
+  `provider: sentence-transformers` and install `pip install ".[local]"`.
 - Vectors are kept in memory and compared one by one, which is fine for thousands of chunks, not millions.
 - Only retrieval is measured, not the generated answer. For evaluating a whole agent, see
   [support-agent-evals](https://github.com/MKaganUlker/support-agent-evals).
 
-Next: SentenceTransformers embeddings, a BM25 retriever and comparing two runs.
+Next: a BM25 retriever and combining it with embeddings.
 
 ## Development
 

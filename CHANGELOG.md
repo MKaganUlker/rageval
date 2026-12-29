@@ -6,6 +6,17 @@ This project follows a simple versioned changelog format.
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-29
+
+### Added
+
+- `sentence-transformers` embeddings with separate query and document prefixes (optional extra `local`).
+- A SQuAD benchmark that compares embeddings on a GitHub runner.
+
+### Removed
+
+- `faiss-cpu` from the `local` extra; nothing used it.
+
 ## [0.2.1] - 2026-12-29
 
 ### Changed
