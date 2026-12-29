@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "rageval"
-version = "0.1.0"
+dynamic = ["version"]
 description = "A professional evaluation framework for Retrieval-Augmented Generation systems."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -46,6 +46,9 @@ dev = [
 
 [project.scripts]
 rageval = "rageval.cli.app:app"
+
+[tool.hatch.version]
+path = "src/rageval/__init__.py"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/rageval"]

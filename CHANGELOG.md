@@ -6,13 +6,16 @@ This project follows a simple versioned changelog format.
 
 ## [Unreleased]
 
-### Added
+## [0.2.1] - 2026-12-29
 
 ### Changed
+
+- Shorter README; dataset and config formats moved to `docs/usage.md`.
 
 ### Fixed
 
 - A normal `pip install` left out `rageval.reports`, so the `rageval` command failed to start.
+- The package version was 0.1.0 while the program reported 0.2.0. Both now come from one place.
 
 ## [0.2.0] - 2026-07-08
 
