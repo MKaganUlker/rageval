@@ -12,7 +12,7 @@ from rageval.core.config import RagevalConfig
 from rageval.core.starter_config import create_starter_config
 from rageval.datasets.jsonl import load_documents, load_examples
 from rageval.datasets.starter import create_starter_dataset
-from rageval.embeddings.hash import HashEmbeddingModel
+from rageval.embeddings.factory import create_embedding_model
 from rageval.evaluators.runner import EvaluationRunner
 from rageval.reports.markdown import write_markdown_report
 from rageval.retrievers.dense import DenseRetriever
@@ -75,7 +75,11 @@ def run(
     )
     chunks = chunker.split(documents)
 
-    embedding_model = HashEmbeddingModel(dimensions=cfg.embedding.dimensions)
+    try:
+        embedding_model = create_embedding_model(cfg.embedding)
+    except RuntimeError as error:
+        console.print(str(error), style="bold red", markup=False)  # "[local]" is not markup
+        raise typer.Exit(code=1) from error
     vectors = embedding_model.embed_texts([chunk.text for chunk in chunks])
 
     vector_store = InMemoryVectorStore()

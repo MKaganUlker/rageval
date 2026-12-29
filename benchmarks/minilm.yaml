@@ -1,0 +1,17 @@
+run_name: squad-minilm
+
+dataset:
+  documents_path: data/squad/documents.jsonl
+  questions_path: data/squad/questions.jsonl
+
+chunking:
+  chunk_size: 500
+  chunk_overlap: 80
+
+embedding:
+  provider: sentence-transformers
+  model: sentence-transformers/all-MiniLM-L6-v2
+  query_prefix: ""
+
+retriever:
+  top_k: 5

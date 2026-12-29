@@ -1,0 +1,29 @@
+name: Benchmark
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["benchmarks/**", "src/rageval/embeddings/**", ".github/workflows/benchmark.yml"]
+
+jobs:
+  squad:
+    # 100 SQuAD questions against 500 paragraphs, same data for every model, on a free CPU runner.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install ".[local]"
+      - run: curl -fsSL --retry 3 -o squad.json https://rajpurkar.github.io/SQuAD-explorer/dataset/dev-v1.1.json
+      - run: python benchmarks/squad.py squad.json data/squad
+      - run: for m in hash minilm bge; do rageval run --config benchmarks/$m.yaml; done
+      - run: |
+          for m in hash minilm bge; do sed -n '/^# /p;/^## Summary/,/^## Questions/p' outputs/squad-$m.md | grep -v '## Questions'; done >> "$GITHUB_STEP_SUMMARY"
+          cat "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: runs
+          path: outputs/

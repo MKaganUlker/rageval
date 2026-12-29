@@ -19,9 +19,11 @@ class ChunkingConfig(BaseModel):
 
 
 class EmbeddingConfig(BaseModel):
-    provider: Literal["hash"] = "hash"
+    provider: Literal["hash", "sentence-transformers"] = "hash"
     model: str = "hash-embedding-v1"
-    dimensions: int = 384
+    dimensions: int = 384  # used by "hash"; a trained model has its own size
+    query_prefix: str = ""  # some models expect one, e.g. "query: "
+    document_prefix: str = ""
 
 
 class RetrieverConfig(BaseModel):
