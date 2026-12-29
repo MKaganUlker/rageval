@@ -5,7 +5,10 @@ from pathlib import Path
 
 SAMPLE_DOCUMENT = {
     "id": "doc-1",
-    "text": "RAG systems combine retrieval with generation to answer questions using external knowledge.",
+    "text": (
+        "RAG systems combine retrieval with generation "
+        "to answer questions using external knowledge."
+    ),
     "metadata": {
         "source": "starter",
         "category": "rag",
